@@ -1,0 +1,37 @@
+/* Styles for Spyre Marketing */
+
+.teaminfo h5 {
+    margin: 0;
+    text-align: left;
+    font-size: 16px;
+}
+.teaminfo p {
+    font-size: 14px;
+    line-height: 1.3;
+}
+.lp_btn a{
+	    background: #e87424;
+    padding-top: 6px !important;
+    padding-right: 20px !important;
+    padding-bottom: 6px !important;
+    padding-left: 20px !important;
+    border: 0 !important;
+    font-size: 14px !important;
+    border-radius: 30px !important;
+    text-transform: uppercase !important;
+}
+body .lp_btn_w a{color: #ffffff !important;}
+.page-id-12795 p{color:#144151}
+.lph3, .lph3 h3{font-size:24px !important}
+.color_t1, .color_t1 h2, .color_t1 h3, .color_t1 h4, .color_t1 h5, .color_t1 p{color: #326a8a !important;}
+
+.page-id-12795 #cta-secondary-template{display:none}
+@media (min-width: 1200px) {
+	.right-line .fl-col-small:not(:last-child) {
+    border-right: 1px solid #a7a9ac;
+}
+	.alignbottom .fl-col-group{
+		display: flex;
+    align-items: flex-end;
+	}
+}

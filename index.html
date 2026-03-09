@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Technotharanga</title>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <meta content="" name="keywords">
+  <meta content="" name="description">
+
+  <!-- Favicons -->
+  <link href="img/favicon.png" rel="icon">
+  <link href="img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Goldman&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS File -->
+  <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Libraries CSS Files -->
+  <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+  <link href="lib/animate/animate.min.css" rel="stylesheet">
+  <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet">
+  <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+  <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+  <!-- Main Stylesheet File -->
+  <link href="css/style2.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+
+<body>
+
+
+<!--  v2 changes >>>>>>>>>  left side navigation bar -->
+
+<div class="left-navigation relative">
+  <nav class="sticky-left-nav top-menu">
+      <ul class="stick-left-nav-ul">
+          <li><a href="#intro"><span>Techno</span></a></li>
+          <li><a href="#about"><span>About</span></a></li>
+          <li><a href="#features"><span>Promises</span></a></li>
+          <li><a href="#why"><span>Why Techno</span></a></li>
+          <li><a href="#techexpertise"><span>Technical Expertise</span></a></li>
+          <li><a href="#project"><span>Project Delivery</span></a></li>
+          <li><a href="#testimonials"><span>Testimonials</span></a></li>
+          <li><a href="#footer"><span>Contact Us</span></a></li>
+      </ul>
+  </nav>
+</div>
+            <!-- <script type="text/javascript" src="/content/dam/infosys-web/en/home/designs/js/jguery-scrollify-min.js"></script> 
+            <script type="text/javascript" src="/content/dam/infosys-web/en/home/designs/js/type.js"></script> 
+            <script type="text/javascript" src="/content/dam/ infosys-web/en/home/designs/js/custom.js"></script> -->
+
+
+  <!-- script for left navigation bar 
+      v2 changes >>>>>>>>>>>>>>>>>>>>>>>>>>> >>>> -->
+
+
+ <script>
+  $(document).ready(function() {
+    // Cache selectors
+    var lastId,
+        topMenu = $(".sticky-left-nav"),
+        // All list items
+        menuItems = topMenu.find("a"),
+        // Anchors corresponding to menu items
+        scrollItems = menuItems.map(function() {
+            var item = $($(this).attr("href"));
+            if (item.length) { return item; }
+        });
+
+    // Bind to scroll
+    $(window).scroll(function() {
+        // Get container scroll position
+        var fromTop = $(this).scrollTop() + topMenu.outerHeight();
+
+        // Get id of current scroll item
+        var cur = scrollItems.map(function() {
+            if ($(this).offset().top < fromTop)
+                return this;
+        });
+        
+        // Get the id of the current element
+        cur = cur[cur.length - 1];
+        var id = cur && cur.length ? cur[0].id : "";
+
+        if (lastId !== id) {
+            lastId = id;
+            // Set/remove active class
+            menuItems
+                .parent().removeClass("nav-active")
+                .end().filter("[href='#" + id + "']").parent().addClass("nav-active");
+        }
+    });
+});
+
+
+</script>
+
+
+
+
+  <!--==========================
+  Header
+  ============================-->
+  
+  <!--Header Shrink-->
+  <script>
+    let lastScrollTop = 0;
+  
+    window.addEventListener('scroll', function() {
+      var header = document.getElementById('header');
+      var currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+  
+      if (currentScroll > lastScrollTop) {
+        // Scrolling down
+        header.classList.add('header-hidden');
+        header.classList.add('header-scrolled');
+      } else {
+        // Scrolling up
+        header.classList.remove('header-hidden');
+        header.classList.remove('header-scrolled');
+      }
+  
+      lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; // For Mobile or negative scrolling
+    });
+  </script>
+  
+
+  <!--Header Shrink End!!!!!!!-->
+
+  <!--Logo Image change on scroll down-->
+
+  <script>
+    window.addEventListener('scroll', function() {
+      var header = document.getElementById('header');
+      var logoImg = document.getElementById('logo-img');
+  
+      // Change logo image source based on scroll position
+      if (window.scrollY > 1850 && window.scrollY < 3950) {
+        logoImg.src = 'img1/logowhite.png';
+        header.classList.add('header-scrolled');
+      } 
+      
+      else if (window.scrollY >= 3950 && window.scrollY < 4750) {
+        logoImg.src = 'img1/logo.png'; // Change to the appropriate image source
+        header.classList.add('header-scrolled');
+      } 
+      
+      else if (window.scrollY >= 4750 && window.scrollY < 5600) {
+        logoImg.src = 'img1/logowhite.png'; // Change to the appropriate image source
+        header.classList.add('header-scrolled');
+      }
+      
+      
+      else {
+        logoImg.src = 'img1/logo.png';
+        header.classList.remove('header-scrolled');
+      }
+    });
+  </script>
+  
+
+  <!--Logo Image change on scroll down End!!!!!!!-->
+
+  <!--Industries dropdown script-->
+
+ <script>
+
+document.addEventListener('DOMContentLoaded', () => {
+    const dropdownTrigger = document.querySelector('.dropdown-trigger');
+    const dropdownContent = document.querySelector('.dropdown-content-1');
+    let isHovering = false;
+  
+    const updateDropdownPosition = () => {
+      if (window.innerWidth <= 990) {
+        dropdownContent.style.width = '75vw';
+        dropdownContent.style.left = 'auto';
+        dropdownContent.style.right = 'calc(100% - 300px)';
+      
+      } else if (window.innerWidth <= 1027) {
+        dropdownContent.style.width = '85vw';
+        dropdownContent.style.left = 'calc(100% - 520px)';
+        dropdownContent.style.right = 'auto'; // Push from the right side
+      } else if (window.innerWidth <= 1486) {
+        dropdownContent.style.width = '85vw';
+        dropdownContent.style.left = 'auto';
+        dropdownContent.style.right = 'calc(100% - 550px)'; // Align to the right edge of the screen
+      }else if (window.innerWidth <= 1806) {
+        dropdownContent.style.width = '85vw';
+        dropdownContent.style.left = 'auto';
+        dropdownContent.style.right = 'calc(100% - 550px)'; // Align to the right edge of the screen
+      }else if (window.innerWidth <= 2300) {
+        dropdownContent.style.width = '90vw';
+        dropdownContent.style.left = 'calc(100% - 1350px)';
+        dropdownContent.style.right = 'auto';
+      }else {
+        dropdownContent.style.width = '95vw';
+        dropdownContent.style.left = 'calc(100% - 1000px)';
+        dropdownContent.style.right = 'auto';
+      }
+    };
+  
+    window.addEventListener('resize', updateDropdownPosition);
+    updateDropdownPosition(); // Initial call to set the position based on the current window size
+  
+    dropdownTrigger.addEventListener('mouseenter', () => {
+      isHovering = true;
+      dropdownContent.style.display = 'block';
+    });
+  
+    dropdownTrigger.addEventListener('mouseleave', () => {
+      isHovering = false;
+      setTimeout(() => {
+        if (!isHovering) {
+          dropdownContent.style.display = 'none';
+        }
+      }, 200); // Delay hiding to allow time for moving cursor to the dropdown content
+    });
+  
+    dropdownContent.addEventListener('mouseenter', () => {
+      isHovering = true;
+    });
+  
+    dropdownContent.addEventListener('mouseleave', () => {
+      isHovering = false;
+      setTimeout(() => {
+        if (!isHovering) {
+          dropdownContent.style.display = 'none';
+        }
+      }, 200); // Delay hiding to allow time for moving cursor back to the trigger
+    });
+  });
+ </script>
+
+     <!--Industries dropdown script End!!!!!!!!!-->
+     <!--Header invisible on scroll-->
+
+     <script>
+      window.addEventListener('scroll', function() {
+        var tableServices = document.querySelector('.table-services');
+        if (window.scrollY > 0) { // Adjust the value as needed
+          tableServices.classList.add('hidden');
+        } else {
+          tableServices.classList.remove('hidden');
+        }
+      });
+    </script>
+
+<script>
+  window.addEventListener('scroll', function() {
+  var tableServices = document.querySelector('.content');
+  if (window.scrollY > 100) { // Adjust the value to 50 pixels
+    tableServices.classList.add('hidden');
+  } else {
+    tableServices.classList.remove('hidden');
+  }
+});
+</script>
+     <!--Header invisible on scroll-->
+
+
+
+  <header id="header">
+    <div class="flex-container">
+      <div class="flex-item flex-item-1">
+        <div class="logo float-left">
+        <!-- Uncomment below if you prefer to use an image logo -->
+        <!-- <h1 class="text-light"><a href="index.html" class="scrollto"><span>Techno</span></a></h1> -->
+        <div class="logo-fixed">
+        <a href="index1.html" class="scrollto"> <img src="img1/logo.png" alt="Technotharanga" class="img-fluid" id="logo-img"></a>
+        </div>
+        </div>
+      </div>
+      <div class="flex-item flex-item-2">
+        <nav class="main-nav float-right d-none d-lg-block">
+          <!-- <li><a href="index.html">Home</a></li> -->
+          <!--<li class="drop-down"><a href="about.html">About Us</a>
+            <ul>
+              <li><a href="whytechnotharanga.html">Why Technotharanga</a></li>
+              <li><a href="promise_values.html">Promise values</a></li>
+              <li><a href="our_technical_experstise.html">Our technical experience</a></li>
+              <li><a href="project_delivery.html">Project delivery</a></li>
+              <li><a href="portfolio.html">Portfolio</a></li>
+              <li><a href="testnominals.html">Testnominals</a></li>
+              <li><a href="news&feeds.html">News & feeds</a></li>
+              <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+          </li>-->
+          <ul class="main-nav"> 
+            <li class="drop-down"><span class="arrow"></span><a href="services.html" target="_blank" class="dropbtn">Services</a>
+              <!-- <ul class="dropdown-content">
+                <table class="table-services">
+                 <tr class="table-row"> 
+                 <td class="table-data"><a href="frontend.html"><img src="img1\services\frontend-icon.png" class="serv-icons">Frontend Development</a></td>
+                 <td class="table-data"><a href="backend.html"><img src="img1/services/backend-icon.png" class="serv-icons">&ensp;&ensp;&ensp;&nbsp;Backend Development</a></td>
+                 <td class="table-data"><a href="#"><img src="img1\services\ui-ux-icon.png" class="serv-icons">&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;UI / UX Design</a></td>
+                 </tr>
+                 <tr class="table-row"> 
+                 <td class="table-data"><a href="#"><img src="img1\services\cybersecurity-icon.png" class="serv-icons">&ensp;&ensp;&ensp;Cyber Security</a></td>
+                 <td class="table-data"><a href="#"><img src="img1\services\artificial-intelligence-icon.png" class="serv-icons">&ensp;&ensp;&nbsp;AI Development Services</a></td>
+                 <td class="table-data"><a href="#"><img src="img1\services\agile-icon.png" class="serv-icons">&ensp;&ensp;&ensp;&nbsp;Agile Consulting Services</a></td>
+                 </tr>
+                 <tr class="table-row"> 
+                 <td class="table-data"><a href="#"><img src="img1\services\erp-icon.png" class="serv-icons">&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;&ensp;ERP</a></td>
+                 <td class="table-data"><a href="#"><img src="img1\services\content-management-system-icon.png" class="serv-icons">Content Management System</a></td>
+                 <td class="table-data"><a href="#"><img src="img1\services\application-lifecycle-management-icon.png" class="serv-icons">Application Lifecycle Management</a></td>
+                 </tr> 
+                </table>
+              </ul> -->
+            </li>
+            <li class="drop-down">
+              <span class="arrow"></span>
+              <a href="industries.html" class="dropbtn dropdown-trigger">Industries</a>
+              <!-- <div class="dropdown-content-1">
+                <div class="content">
+                  <h2 style="color: #FF4433; text-align: center; border-radius: 10px;">Industries</h2>
+                  <hr>
+                  <p>As industries converge and new industries emerge, we are re-imagining our strategy, solutions, and platforms as well. Our innovators and thought leaders are in continuing conversations with those who influence and shape the future of industries.</p>
+                  <div class="dropdown-lists">
+                    <ul>
+                      <li><a href="#">Banking & Finance</a></li>
+                      <li><a href="#">Insurance & Risk Management</a></li>
+                      <li><a href="#">Media & Entertainment</a></li>
+                      <li><a href="#">Manufacturing & Logistics</a></li>
+                      <li><a href="#">Corporate Information</a></li>
+                    </ul>
+                    <ul>
+                      <li><a href="#">Banking & Finance</a></li>
+                      <li><a href="#">Insurance & Risk Management</a></li>
+                      <li><a href="#">Media & Entertainment</a></li>
+                      <li><a href="#">Manufacturing & Logistics</a></li>
+                      <li><a href="#">Corporate Information</a></li>
+                    </ul>
+                    <ul>
+                      <li><a href="#">Banking & Finance</a></li>
+                      <li><a href="#">Insurance & Risk Management</a></li>
+                      <li><a href="#">Media & Entertainment</a></li>
+                      <li><a href="#">Manufacturing & Logistics</a></li>
+                      <li><a href="#">Corporate Information</a></li>
+                    </ul>
+                    <ul>
+                      <li><a href="#">Banking & Finance</a></li>
+                      <li><a href="#">Insurance & Risk Management</a></li>
+                      <li><a href="#">Media & Entertainment</a></li>
+                      <li><a href="#">Manufacturing & Logistics</a></li>
+                      <li><a href="#">Corporate Information</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div> -->
+            </li>
+            
+          <li class="drop-down"><span class="arrow"></span> <a href="https://schoolwave.in/" class="dropbtn">Products</a></li>
+          <!--<li class="drop-down"><a href="more.html">More</a>
+            <ul>
+              <li><a href="managed.html">Managed services</a></li>
+              <li><a href="global.html">Global Delivery</a></li>
+              <li><a href="application.html">Application Development</a></li>
+              <li><a href="consuiting.html">Consulting Services</a></li>
+              <li><a href="training_policy.html">Training policy</a></li>
+              <li><a href="#">Out sourcing</a></li>
+              <li><a href="agileteam.html">Agile team</a></li>
+              <li><a href="#">Blogs</a></li>
+            </ul>
+          </li>-->
+          <!-- <li><a href="contactus.html">Contact Us</a></li> -->
+          <li class="drop-down"><span class="arrow"></span> <a href="masterclass/masterclass.html" class="dropbtn">Masterclass</a></li>
+          <li class="drop-down"><a href="carrier.html"  class="dropbtn">Careers</a></li>
+          <li class="drop-down">
+            <div class="user-logo-container">
+              <button class="user-logo-button"><a href="#"> <img src="img1\user-icon.png" alt="User Logo"></a></button>
+            </div>
+          </li>
+        </ul>
+        
+      </nav><!-- .main-nav -->
+  
+  
+  
+      <!--</div>
+      <div class="flex-item flex-item-3">Item 3</div>
+    </div>-->
+    </header>
+
+
+  <!--mobile navigations-->
+  <nav class="mobile-nav float-right d-none d-lg-block">
+    <ul>
+      <!-- <li><a href="index.html">Home</a></li> -->
+      <li class="drop-down-mobile"><a href="services.html">Services<i class="custom-arrow"></i></a>
+        <!-- <ul>
+          <li><a href="#">Frontend Development</a></li>
+          <li><a href="#">Backend Development</a></li>
+          <li><a href="#">UI / UX Design</a></li>
+          <li><a href="#">Cyber Security</a></li>
+          <li><a href="#">AI Development Services</a></li>
+          <li><a href="#">Agile Consulting Services</a></li>
+          <li><a href="#">ERP</a></li>
+          <li><a href="#">Content Management System</a></li>
+          <li><a href="#">Application Lifecycle Management</a></li>
+        </ul> -->
+      </li>
+      <li class="drop-down-mobile"><a href="industries.html">Industries<i class="custom-arrow"></i></a>
+        <!-- <ul>
+          <li><a href="#">Banking & finance</a></li>
+          <li><a href="#">Insurance & Risk Management</a></li>
+          <li><a href="#">Media & entertainment</a></li>
+          <li><a href="#">Manufacturing & logistics</a></li>
+          <li><a href="#">Corporate Information</a></li>
+        </ul> -->
+      </li>
+      <li><a href="https://schoolwave.in/">Products<i class="custom-arrow"></i></a></li>
+      <li class="drop-down"><span class="arrow"></span> <a href="masterclass/masterclass.html" class="dropbtn">Masterclass</a></li>
+      <!-- <li><a href="contactus.html">Contact Us</a></li> -->
+      <li><a href="carrier.html">Careers<i class="custom-arrow"></i></a></li>
+
+    </ul>
+  </nav><!-- .main-nav -->
+  <!--==========================
+    Intro Section
+  ============================-->
+  
+  
+
+  <section id="intro" class="clearfix">
+
+
+    <!-- <div class="container d-flex h-100"> 
+       <div class="row justify-content-center align-self-center">
+        <div class="col-md-6 intro-info order-md-first order-last">
+          <br><br><br><br>
+          <h2>Techno<span>tharanga</span><br>Generating +<span>ve</span> Wa<span>ve</span> <span
+              style="color: #e8511f;">!</span></span></h2>
+              <div>
+                <a class="intro-Btn adBtn gap" href="#about">Get started<span></span></a>
+              </div>
+        </div> -->
+
+        <!-- <div class="col-md-6 intro-img order-md-last order-first" style="padding-top: 5%;"> -->
+          <!-- <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+            <ol class="carousel-indicators" style="margin-bottom: -8%;">
+              <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+              <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+              <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+            </ol>
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img class="d-block w-100 resize" src="img/intro/intro-2.png" alt="Technotharanga">
+              </div>
+              <div class="carousel-item">
+                <img class="d-block w-100 resize" src="img/intro/intro-1.png" alt="Technotharanga">
+              </div>
+              <div class="carousel-item">
+                <img class="d-block w-100 resize" src="img/intro/intro-15.png" alt="Technotharanga">
+              </div>
+            </div>
+          </div> -->
+        <!-- </div>
+
+      </div>
+
+    </div> -->
+
+      <div class="container tag">
+     <div class="b-flex">
+      <div class="c-flex">
+                <h2>Techno<span>tharanga</span><br>Generating +<span>ve</span> Wa<span>ve</span> <span style="color: #e8511f;">!</span></span></h2>
+          <div>
+            <a class="intro-Btn adBtn gap" href="#about">Get started<span></span></a>
+          </div>
+    </div>
+      </div>
+      </div>
+    </div>
+
+
+  <!-- </div> -->
+
+  </section><!-- #intro -->
+
+  <main id="main">
+    <!--==========================
+    v2changes >>  About Us Section
+    ============================-->
+    <section id="about">
+
+      <div class="container">
+        <div class="row">
+
+          <div class="col-lg-5 col-md-6">
+            <div class="about-img">
+              <img src="img1/intro/intro-3.png" alt="Technotharanga">
+            </div>
+          </div>
+
+          <div class="col-lg-7 col-md-6">
+            <div class="about-content">
+              <h2>About Us</h2>
+              <h3>A Perfect reliable business solutions provider...</h3>
+              <p>We offer custom solutions to a competative edge to their business by enhancing operational efficiency
+              And will continue to evaluate our Brand through innovation, commitments to quality for our trusted
+                Clients...</p>
+                <br>
+                <button class="button-63" role="button"> <a href="" > </a> KNOW MORE </a> </button>  
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+  <!--==========================
+     v2 changes >> Call To Action Section
+    ============================-->
+    <section id="call-to-action" class="wow fadeInUp">
+      <div class="container">
+        <div class="row">
+          
+          <div class="col-xs-12 col-lg-6">
+            <div class="card">
+              <div class="card-header">
+                <!-- <h3><span class="currency">$</span>39<span class="period">/month</span></h3> -->
+              </div>
+              <div class="card-block">
+                <h4 class="card-title"> 
+                  MISSION
+                </h4>
+
+                
+                <ul class="list-group">
+                
+                  <li class="list-group-item">To Provide real Time Technical and Business Solutions, Inventing the things for Smart and Positive life Style.</li>
+                  <!-- <li class="list-group-item">Advance planing & sheduling</li>
+                  <li class="list-group-item">Vender Managed Inventory</li> -->
+                  
+                </ul>
+                <!-- <a href="#" class="btn">Choose Plan</a> -->
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xs-12 col-lg-6">
+            <div class="card">
+              <div class="card-header">
+                <!-- <h3><span class="currency">$</span>39<span class="period">/month</span></h3> -->
+              </div>
+              <div class="card-block">
+                <h4 class="card-title"> 
+                  VISION
+                </h4>
+                <ul class="list-group"> 
+                  <li class="list-group-item">To Invent the Solution, to Create the Smart and Positive future with Technology..</li>
+                  <!-- <li class="list-group-item">Advance planing & sheduling</li>
+                  <li class="list-group-item">Vender Managed Inventory</li> -->         
+                </ul>
+                <!-- <a href="#" class="btn">Choose Plan</a> -->
+              </div>
+            </div>
+          </div>
+        </div>
+     </div>
+    </section><!-- #call-to-action -->
+</section><!-- #about -->
+
+
+
+
+<!--==========================
+  v2 changes about >> PROMISES
+    ============================-->
+    <section id="features">
+      <div class="container">
+
+        <div class="row feature-item">
+          <div class="col-lg-6 wow fadeInUp">
+            <img src="img1/about/img-2.svg" class="img-fluid" alt="Technotharanga">
+          </div>
+          <div class="col-lg-6 wow fadeInUp pt-5 pt-lg-0">
+            <h4>Techno<span style="color: #ffffff;">tharanga </span>'s Promises</h4>
+            <p>
+              A reliable solutions provider addressing a wide range of Industries such as banks, Insurance companies Manufacturing, and Retail Sector, spanning infrastucture, FMCG, Media, and Entertainment, Agriculture and defence...             </p>
+            <p>
+              We offer custom solutions to deliver a competitive edge to their businesses by enhancing operational efficiency and will continue to evaluate our brand through innovation, commitment to quality for our trusted
+              clients core values...
+            </p>
+          </div>
+        </div>
+
+        <div class="row feature-item mt-5 pt-5">
+          <div class="col-lg-6 wow fadeInUp order-1 order-lg-2">
+            <img src="img1/about/img-3.svg" class="img-fluid" alt="Technotharanga">
+          </div>
+
+          <div class="col-lg-6 wow fadeInUp pt-4 pt-lg-0 order-2 order-lg-1">
+            <h4>Techno<span style="color: #ffffff;">tharanga </span>'s Global visions</h4>
+            <p>
+             To become a capable provider of Stategic Research solutions for large enterprises and our esteemed customers interms of Quality, Promptness and Timeliness... 
+            </p>
+            <!-- <p>
+              Voluptas saepe natus quidem blanditiis. Non sunt impedit voluptas mollitia beatae. Qui esse molestias. Laudantium libero nisi vitae debitis. Dolorem cupiditate est perferendis iusto.
+            </p>
+            <p>
+              Eum quia in. Magni quas ipsum a. Quis ex voluptatem inventore sint quia modi. Numquam est aut fuga mollitia exercitationem nam accusantium provident quia.
+            </p> -->
+          </div>
+          
+        </div>
+
+      </div>
+    </section><!-- #about -->
+
+
+    <!--==========================
+     v2 changes about >> Why choose Technotharanga..
+    ============================-->
+
+    <section id="why">
+
+      <div class="container">
+        <div class="row">
+
+          <div class="col-lg-5 col-md-6">
+            <div class="about-img">
+              <img src="img1/about/choosetech.jpg" alt="Technotharanga">
+            </div>
+          </div>
+
+          <div class="col-lg-7 col-md-6">
+            <div class="about-content">
+              <h2>Why choose Technotharanga...</h2>
+              <h3>A Highly reliable and Professional level business solution provider...</h3>
+
+              <div class="why-us-content">
+                <p>Technotharanga offers customer solutions to deliver a complitive edge to their business by enhancing operational efficiency and will continue to evaluate out brand through innovation, commitments to quality for our trusted clients</p>
+                <p> 
+                  Technotharanga provide latest high end solutions consulting service for customer with an underlying capability to create and servicethe  financial products required by varied targeted customer categories...
+                </p> 
+              </div>
+  
+              <ul>
+                <li><i class="ion-android-checkmark-circle"></i> Defined business system parameters</li>
+                <li><i class="ion-android-checkmark-circle"></i> Established system / application Designs</li>
+                <li><i class="ion-android-checkmark-circle"></i> Set the perfect project priroities</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+  </section>
+   
+
+
+      <!--==========================
+     v2 changes abou >> Technical experstise...
+    ============================-->
+    
+    <section id="techexpertise">
+      <div class="container">
+
+        <div class="row feature-item">
+          <div class="col-lg-6 wow fadeInUp">
+            <div class="about-img">
+            <img src="img1/about/img-4.png" class="img-fluid" alt="Technotharanga">
+            </div>
+          </div>
+          <div class="col-lg-6 wow fadeInUp pt-5 pt-lg-0">
+            <h2>Techno<span style="color: #191919;">tharanga</span> 's Technical Experstise...</h2>
+            <p class="subdiv">
+              Technotharanga is a global business and technology consulting from primary focusing in Development and support areas...
+            </p>
+            <p>
+              We deiver a full spectrum of software consulting and Development services to clinets from more than 10 countries across the globle ranging from SMBS to fortune 5 enterprises...         
+            </p>
+            <p>
+              Get started with a free two-hour trail of  Technotharanga advisor...
+            </p>
+            <button type="submit" title="Send Message">Try Technotharanga service now</button>
+          </div>
+        </div>
+      </div> 
+      </section>
+        
+
+
+
+
+        <!--==========================
+        v2 chganges >> project delivery
+      ============================-->
+      <section id="project">
+        <div class="container">
+          <div class="row">
+  
+            <div class="col-lg-5 col-md-6">
+              <div class="about-img">
+                <img src="img1/about/img-6.jpg" alt="Technotharanga">
+              </div>
+            </div>
+  
+            <div class="col-lg-7 col-md-6">
+              <div class="about-content">
+                <h2>Project Delivery</h2>
+                <!-- <h3>...</h3> -->
+                <h3>Technotharanga Provides a "Totlal project" direction to ensure that a quality product is delivered on time and within budget...<h3>
+                  <br>
+                  <button class="button-63" role="button"> <a href="" > </a> KNOW MORE </a> </button>  
+              </div>
+            </div>
+          </div>
+        </div>
+  
+      </section><!-- #about -->
+
+
+      
+  
+  
+    <!--==========================
+      v2 changes>>>>Testimonials 
+    ============================-->
+
+    <section id="testimonials">
+      <div class="container">
+        <div class="test">
+          <h2>Testimonials</h2>
+        </div>
+    
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="owl-carousel testimonials-carousel wow fadeInUp">
+              <div class="testimonial-item">
+                <p>
+                  Must explain to you how mistaken our idea denouncing pleasure & praising pain was we will give expound human.
+                </p>
+                <div class="testimonial-header">
+                  <img src="img1/team-1.jpg" alt="Rohith T C">
+                  <div class="testimonial-info">
+                    <h3>Rohith T C</h3>
+                    <h4>CEO &amp; Founder</h4>
+                  </div>
+                </div>
+                
+              </div>
+    
+              <div class="testimonial-item">
+                <p>
+                  Colleagues were very friendly and cooperative, you get much to implement your knowledge, all your team members also obey you.
+                </p>
+                <div class="testimonial-header">
+                  <img src="img1/team-5.jpg" alt="Abdul Zabeer H">
+                  <div class="testimonial-info">
+                    <h3>Abdul Zabeer H</h3>
+                    <h4>UI Developer</h4>
+                  </div>
+                </div>
+              
+              </div>
+    
+              <div class="testimonial-item">
+                <p>
+                  Good working environment.Excellent training.Appreciative team .Good project opportunities.more opportunities to learn new technologies.
+                </p>
+                <div class="testimonial-header">
+                  <img src="img1/team-9.jpg" alt="Likith H P">
+                  <div class="testimonial-info">
+                    <h3>Likith H P</h3>
+                    <h4>Software Engineer</h4>
+                  </div>
+                </div>
+                
+              </div>
+    
+              <div class="testimonial-item">
+                <p>
+                  Best platform for freshers to start their career. They will learn the overall product development process.
+                </p>
+                <div class="testimonial-header">
+                  <img src="img1/team-10.jpg" alt="Mohith N">
+                  <div class="testimonial-info">
+                    <h3>Mohith N</h3>
+                    <h4>Software Engineer</h4>
+                  </div>
+                </div>
+                
+              </div>
+    
+              <div class="testimonial-item">
+                <p>
+                  Techothranaga is the best place to start u carrier, with excellent progression
+                  Has the Best Professional team  to guide.
+                  Enjoy the work very much and gain knowledge......!
+                </p>
+                <div class="testimonial-header">
+                  <img src="img1/team-6.jpg" alt="Arun Kumar P">
+                  <div class="testimonial-info">
+                    <h3>Arun Kumar P</h3>
+                    <h4>Junior Software Engineer</h4>
+                  </div>
+                </div>
+               
+              </div>
+    
+              <div class="testimonial-item">
+                <p>
+                  Awesome place to join  IT Environment.........Knowledge and Skills will be updated As an full stack Developer..
+                </p>
+                <div class="testimonial-header">
+                  <img src="img1/team-7.jpg" alt="Darshan Partha">
+                  <div class="testimonial-info">
+                    <h3>Darshan Partha</h3>
+                    <h4>Junior Software Engineer</h4>
+                  </div>
+                </div>
+               
+              </div>
+    
+              <div class="testimonial-item">
+                <p>
+                  Technotharanga soulutions pvt.ltd is one of best company in Tumkur & best company to start the career for freshers.here we will get good support from seniour team .
+                </p>
+                <div class="testimonial-header">
+                  <img src="img1/team-8.jpg" alt="Pruthvi Reddy">
+                  <div class="testimonial-info">
+                    <h3>Pruthvi Reddy</h3>
+                    <h4>Junior Software Engineer</h4>
+                  </div>
+                </div>
+                
+              </div>
+    
+              <div class="testimonial-item">
+                <p>
+                  Best company to start your IT carrer
+                  Enjoy the work very much and gain knowledge......!
+                </p>
+                <div class="testimonial-header">
+                  <img src="img1/team-11.jpg" alt="Madhusudhan V R">
+                  <div class="testimonial-info">
+                    <h3>Madhusudhan V R</h3>
+                    <h4>Junior Software Engineer</h4>
+                  </div>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+
+
+
+
+
+
+   
+
+
+    <!--==========================
+      Clients Section
+    ============================-->
+
+
+
+
+
+    <section id="clients" class="wow fadeInUp">
+      <div class="container">
+
+        <header class="section-header">
+          
+          <h3>Our Clients</h3>
+        </header>
+
+        
+        <div class="owl-carousel clients-carousel img owl-loaded owl-drag">
+          
+                 
+          <img src="img1/clients/client-1.png" alt="Technotharanga">
+          <img src="img1/clients/client-2.png" alt="Technotharanga">
+          <img src="img1/clients/client-3.png" alt="Technotharanga">
+          <img src="img1/clients/client-4.png" alt="Technotharanga">
+          <img src="img1/clients/client-5.png" alt="Technotharanga">
+          <img src="img1/clients/client-6.png" alt="Technotharanga">
+          <!-- <img src="img/clients/client-7.png" alt="Technotharanga"> -->
+          <img src="img1/clients/client-8.png" alt="Technotharanga">
+          <img src="img1/clients/client-9.png" alt="Technotharanga">
+          <img src="img1/clients/client-10.png" alt="Technotharanga">
+          <img src="img1/clients/client-11.png" alt="Technotharanga">
+          <!-- <img src="img/clients/client-12.png" alt="Technotharanga"> -->
+           
+        </div>
+
+      </div>
+
+    </section><!-- #clients -->
+
+
+
+
+    
+
+
+
+
+
+
+
+
+
+
+<!-- ------------------footer >>>>>>>>>>>>>>>>>
+<<<<<<<<<<<<<<<<<<<<---------------------- -->
+
+
+
+<footer id="footer" class="section-bg">
+  <hr class="b">
+
+  <div class="footer-top">
+    <div class="container1">
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="footer-info">
+                <h3>
+                  <span style=" color: rgb(255, 111, 0); "> Techno<br></span>
+                  <span style="color: #428bca;">tharanga</span>
+                </h3>
+                <p>Technotharanga offers customer solutions to deliver a competitive edge to their business by enhancing operational efficiency and will continue to evaluate our brand through innovation and commitments to quality for our trusted clients.</p>
+              </div>
+              <div class="footer-newsletter">
+                <form action="" method="post">
+                  <input type="email" name="email" placeholder="Email">
+                  <input type="submit" value="Subscribe">
+                </form>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="footer-links">
+                <div class="widget">
+                  <div class="widget-title">
+                    <h2>Navigate with Quick links</h2>
+                  </div>
+                  <ul>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">UI/UX</a></li>
+                    <li><a href="#">Backend development</a></li>
+                    <li><a href="#">Frontend development</a></li>
+                    <li><a href="#">AI development service</a></li>
+                    <li><a href="#">Content management services</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form">
+                <h4>Send us a message</h4>
+                <script>
+                  function sendEmail() {
+                    var name = document.getElementById("name").value;
+                    var subject = document.getElementById("subject").value;
+                    var email = document.getElementById("email").value;
+                    var body = document.getElementById("message").value;
+
+                    Email.send({
+                      Host: "smtp.gmail.com",
+                      Username: "hr.technotharanga@gmail.com",
+                      Password: "tharanga2021",
+                      To: "hr.technotharanga@gmail.com",
+                      From: "technotharanga@gmail.com",
+                      Subject: subject,
+                      Body: "Name: " + name + "<br>Email: " + email + "<br> Message: " + body,
+                    }).then(
+                      message => alert(name + " message sent successfully")
+                    );
+                  }
+
+                  function sendEmail1() {
+                    var e = document.getElementById("email").value;
+                    Email.send({
+                      Host: "smtp.gmail.com",
+                      Username: "hr.technotharanga@gmail.com",
+                      Password: "tharanga2021",
+                      To: e,
+                      From: "hr.technotharanga@gmail.com",
+                      Subject: "Technotharanga Solutions Pvt. Ltd.",
+                      Body: "Your message has been received by us..! <br> Thank you for contacting Technotharanga..!",
+                    })
+                  }
+                </script>
+                <form action="" method="post" role="form" class="contactForm">
+                  <div class="form-group">
+                    <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" data-rule="email" data-msg="Please enter a valid email" />
+                    <div class="validation"></div>
+                  </div>
+                  <div id="sendmessage">Your message has been sent. Thank you!</div>
+                  <div id="errormessage"></div>
+                  <div class="text-center"><button type="button" value="send Email" title="Send Message" onclick="sendEmail(),sendEmail1()">Send Message</button></div>
+                </form>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="footer-contacts">
+              <div class="footer-address">
+                <h4>Contact Us</h4>
+                <p class="centerf1">
+                  1st Cross St<br>
+                  S S Circle, Ashok Nagar<br>
+                  Tumkuru 572103<br>
+                  <strong>Phone:</strong> +91 7795558001<br>
+                  <strong>Email:</strong> technotharanga@gmail.com<br>
+                </p>
+              </div>
+            </div>
+              <div class="social-links">
+                <a href="https://twitter.com/pvt_solutions" class="twitter"><i class="fa fa-twitter"></i></a>
+                <a href="https://www.facebook.com/pages/category/Software-Company/Technotharanga-1028849853989040/" class="facebook"><i class="fa fa-facebook"></i></a>
+                <a href="https://instagram.com/technotharanga?igshid=sm95xpc2ftco" class="instagram"><i class="fa fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/company/technotharanga/" class="linkedin"><i class="fa fa-linkedin"></i></a>
+                <a href="https://www.youtube.com/channel/UCaFFTBs09y4v9YFMX7XyB5A" class="youtube"><i class="fa fa-youtube"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="a">
+  <div class="container">
+    <div class="copyright">
+      &copy; Copyright 2026 <strong><span style="color: #e8511f;">Techno</span><span style="color: #428bca;">tharanga</span></strong>. All Rights Reserved
+    </div>
+    <div class="credits">
+    </div>
+  </div>
+</footer>
+
+
+  
+    <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+    <!-- Uncomment below i you want to use a preloader -->
+    <div id="preloader"></div>
+
+    <!-- JavaScript Libraries -->
+    <script src="lib/jquery/jquery.min.js"></script>
+    <script src="lib/jquery/jquery-migrate.min.js"></script>
+    <script src="lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/mobile-nav/mobile-nav.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/isotope/isotope.pkgd.min.js"></script>
+    <script src="lib/lightbox/js/lightbox.min.js"></script>
+    <!-- Contact Form JavaScript File -->
+    <script src="contactform/contactform.js"></script>
+
+    <!-- mail sending -->
+    <script src="https://smtpjs.com/v3/smtp.js"></script>
+
+    <!-- Template Main Javascript File -->
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
